@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D96B43">
+  <title>台北市兩天一夜親子旅遊手冊</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --border: #E8DFD1;
+      --text: #231F1D;
+      --text-muted: #5C544E;
+      --day1: #D96B43;
+      --day1-dark: #B6502C;
+      --day1-soft: #FDF1EC;
+      --day2: #2B6A8E;
+      --day2-dark: #1F4F6B;
+      --day2-soft: #ECF4F9;
+      --pack: #337A55;
+      --pack-soft: #ECF6F0;
+      --meal: #B86B1A;
+      --meal-soft: #FFF7EB;
+      --meal-border: #EBCFA7;
+      --shadow: 0 6px 20px rgba(35, 31, 29, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, #FCE9DF 0%, transparent 40%),
+        radial-gradient(circle at top left, #E7F2F8 0%, transparent 38%),
+        var(--bg);
+      padding-bottom: 56px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 20px 22px;
+      margin-top: 14px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #D96B43 0%, #E68A57 52%, #2B6A8E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(182, 80, 44, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -52px;
+      top: -58px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Sticky Quick Nav */
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin: 8px 0 6px;
+      border-bottom: 1px solid rgba(232, 223, 209, 0.7);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:active {
+      transform: scale(0.97);
+    }
+
+    .nav-link.is-day1:hover,
+    .nav-link.is-active-day1 {
+      background: var(--day1-soft);
+      border-color: var(--day1);
+      color: var(--day1-dark);
+    }
+
+    .nav-link.is-day2:hover,
+    .nav-link.is-active-day2 {
+      background: var(--day2-soft);
+      border-color: var(--day2);
+      color: var(--day2-dark);
+    }
+
+    .nav-link.is-pack:hover,
+    .nav-link.is-active-pack {
+      background: var(--pack-soft);
+      border-color: var(--pack);
+      color: var(--pack);
+    }
+
+    /* Section Headers */
+    .day-section {
+      margin-top: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .day-pill.day1 {
+      background: var(--day1);
+    }
+
+    .day-pill.day2 {
+      background: var(--day2);
+    }
+
+    .day-pill.pack {
+      background: var(--pack);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Timeline List */
+    .stops {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .day1 .step-num {
+      background: var(--day1);
+    }
+
+    .day2 .step-num {
+      background: var(--day2);
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .day1 .time-badge {
+      background: var(--day1-soft);
+      color: var(--day1-dark);
+    }
+
+    .day2 .time-badge {
+      background: var(--day2-soft);
+      color: var(--day2-dark);
+    }
+
+    .stop-card h3 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .stop-desc {
+      margin: 0 0 16px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .map-btn:active {
+      transform: scale(0.98);
+    }
+
+    .day1 .map-btn {
+      background: var(--day1);
+      color: #FFFFFF;
+    }
+
+    .day1 .map-btn:hover {
+      background: var(--day1-dark);
+    }
+
+    .day2 .map-btn {
+      background: var(--day2);
+      color: #FFFFFF;
+    }
+
+    .day2 .map-btn:hover {
+      background: var(--day2-dark);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Meal Card */
+    .meal-card {
+      background: var(--meal-soft);
+      border: 1.5px dashed var(--meal-border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+    }
+
+    .meal-card .stop-top {
+      margin-bottom: 6px;
+    }
+
+    .meal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--meal);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .meal-card .time-badge {
+      background: #FFFFFF;
+      color: var(--meal);
+      border: 1px solid var(--meal-border);
+    }
+
+    .meal-card h3 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      line-height: 1.3;
+      color: #7D460E;
+    }
+
+    .meal-card .meal-note {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #6E563B;
+    }
+
+    /* Checklist Card */
+    .checklist-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--pack-soft);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pack);
+    }
+
+    .progress-count {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pack);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(51, 122, 85, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--pack);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      padding: 4px 10px 4px 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item.is-checked {
+      background: #F4F9F6;
+      border-color: #B7D9C6;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-height: 52px;
+      padding: 8px 4px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .check-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2.5px solid #B6ABA0;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-box svg {
+      width: 18px;
+      height: 18px;
+      stroke: #FFFFFF;
+      stroke-width: 3.2;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .check-input:focus-visible + .check-box {
+      outline: 3px solid rgba(51, 122, 85, 0.35);
+      outline-offset: 2px;
+    }
+
+    .check-input:checked + .check-box {
+      background: var(--pack);
+      border-color: var(--pack);
+    }
+
+    .check-input:checked + .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .item-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .check-item.is-checked .item-text {
+      color: #6B7C73;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .delete-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #8F857D;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .delete-btn:hover,
+    .delete-btn:active {
+      background: #FDECEB;
+      color: #B93B32;
+    }
+
+    /* Add custom item */
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 18px;
+    }
+
+    .add-input:focus {
+      outline: none;
+      border-color: var(--pack);
+      background: #FFFFFF;
+    }
+
+    .add-btn {
+      min-height: 52px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--pack);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .save-note {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .reset-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.97);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">親子輕旅行</div>
+      <h1>台北市兩天一夜<br>旅遊手冊</h1>
+      <p>大巨蛋・松菸・國父紀念館・台北鐵路博物館・台北車站</p>
+    </header>
+
+    <nav class="quick-nav" aria-label="快速跳轉">
+      <div class="nav-grid">
+        <a class="nav-link is-day1" href="#day1">第一天</a>
+        <a class="nav-link is-day2" href="#day2">第二天</a>
+        <a class="nav-link is-pack" href="#packing">行李清單</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Day 1 -->
+      <section id="day1" class="day-section day1">
+        <div class="section-head">
+          <span class="day-pill day1">Day 1</span>
+          <div>
+            <h2>第一天行程</h2>
+            <p class="section-sub">室內吹冷氣逛逛，傍晚草地放電</p>
+          </div>
+        </div>
+
+        <div class="stops">
+          <article class="stop-card">
+            <div class="stop-top">
+              <span class="step-num">1</span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                10:00 – 12:00
+              </span>
+            </div>
+            <h3>臺北大巨蛋</h3>
+            <p class="stop-desc">寬敞明亮又不怕曬的室內大空間，帶孩子輕鬆逛逛拍照，自在開啟第一天旅程。</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              開啟 Google 地圖
+            </a>
+          </article>
+
+          <article class="meal-card">
+            <div class="stop-top">
+              <span class="meal-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                12:00 – 13:30
+              </span>
+            </div>
+            <h3>午餐時間</h3>
+            <p class="meal-note">在大巨蛋或周邊餐廳吃午餐，吹冷氣休息補充體力。</p>
+          </article>
+
+          <article class="stop-card">
+            <div class="stop-top">
+              <span class="step-num">2</span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                13:30 – 15:30
+              </span>
+            </div>
+            <h3>松山文創園區（松菸）</h3>
+            <p class="stop-desc">綠意滿滿的老菸廠園區，有水池、大草地與有趣小店，很適合親子悠閒散步拍照。</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%B1%E6%96%87%E5%89%B5%E5%9C%92%E5%8D%80" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              開啟 Google 地圖
+            </a>
+          </article>
+
+          <article class="stop-card">
+            <div class="stop-top">
+              <span class="step-num">3</span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                16:00 – 17:30
+              </span>
+            </div>
+            <h3>國立國父紀念館</h3>
+            <p class="stop-desc">廣場開闊又平緩，傍晚吹風散步讓孩子盡情跑跳，還能遠眺台北 101 拍全家福。</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E5%9C%8B%E7%88%B6%E7%B4%80%E5%BF%B5%E9%A4%A8" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              開啟 Google 地圖
+            </a>
+          </article>
+
+          <article class="meal-card">
+            <div class="stop-top">
+              <span class="meal-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                18:00 – 19:30
+              </span>
+            </div>
+            <h3>晚餐時間</h3>
+            <p class="meal-note">在國父紀念館周邊享用晚餐，放鬆聊天後再回住宿休息。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Day 2 -->
+      <section id="day2" class="day-section day2">
+        <div class="section-head">
+          <span class="day-pill day2">Day 2</span>
+          <div>
+            <h2>第二天行程</h2>
+            <p class="section-sub">鐵道探索時光，吃飽輕鬆返程</p>
+          </div>
+        </div>
+
+        <div class="stops">
+          <article class="stop-card">
+            <div class="stop-top">
+              <span class="step-num">1</span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                10:00 – 12:00
+              </span>
+            </div>
+            <h3>台北鐵路博物館<br>（臺博館鐵道部園區）</h3>
+            <p class="stop-desc">超受孩子喜愛的鐵道古蹟園區，有壯觀的動態火車模型和好玩的蒸汽夢工廠互動區。</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%8D%9A%E7%89%A9%E9%A4%A8%E9%90%B5%E9%81%93%E9%83%A8%E5%9C%92%E5%8D%80" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              開啟 Google 地圖
+            </a>
+          </article>
+
+          <article class="meal-card">
+            <div class="stop-top">
+              <span class="meal-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                12:00 – 13:30
+              </span>
+            </div>
+            <h3>午餐時間</h3>
+            <p class="meal-note">在台北車站或北門周邊享用午餐，讓孩子坐下來好好吃飯休息。</p>
+          </article>
+
+          <article class="stop-card">
+            <div class="stop-top">
+              <span class="step-num">2</span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                13:30 – 17:30
+              </span>
+            </div>
+            <h3>台北車站</h3>
+            <p class="stop-desc">室內逛街與採買伴手禮超方便，也能隨時找地方休息，節奏輕鬆不趕時間。</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              開啟 Google 地圖
+            </a>
+          </article>
+
+          <article class="meal-card">
+            <div class="stop-top">
+              <span class="meal-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </span>
+              <span class="time-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+                18:00 – 19:30
+              </span>
+            </div>
+            <h3>晚餐時間</h3>
+            <p class="meal-note">在台北車站美食街或周邊享用晚餐，吃飽再搭車回家最輕鬆。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Packing List -->
+      <section id="packing" class="day-section">
+        <div class="section-head">
+          <span class="day-pill pack">清單</span>
+          <div>
+            <h2>行李清單</h2>
+            <p class="section-sub">點一下就打勾，關掉再打開還記得</p>
+          </div>
+        </div>
+
+        <div class="checklist-card">
+          <div class="progress-wrap" aria-live="polite">
+            <div class="progress-row">
+              <span class="progress-label" id="progressLabel">準備中</span>
+              <span class="progress-count" id="progressCount">0 / 12 項</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <ul class="checklist" id="checklist"></ul>
+
+          <form class="add-form" id="addForm">
+            <input
+              type="text"
+              class="add-input"
+              id="newItemInput"
+              placeholder="新增要帶的東西…"
+              maxlength="40"
+              aria-label="新增行李項目"
+            >
+            <button type="submit" class="add-btn">新增</button>
+          </form>
+
+          <div class="list-actions">
+            <p class="save-note" id="saveNote">勾選狀態已自動儲存在手機瀏覽器</p>
+            <button type="button" class="reset-btn" id="resetBtn">清除勾選</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      祝全家人台北小旅行開心又順利！
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "taipei_family_trip_checklist_v1";
+
+      const DEFAULT_ITEMS = [
+        { id: "id-card", text: "身分證、健保卡", checked: false, custom: false },
+        { id: "easycard", text: "悠遊卡（大人與小孩）", checked: false, custom: false },
+        { id: "clothes", text: "換洗衣物與睡衣（兩天份）", checked: false, custom: false },
+        { id: "jacket", text: "薄外套（室內冷氣防著涼）", checked: false, custom: false },
+        { id: "socks", text: "舒適好走的鞋子和備用襪子", checked: false, custom: false },
+        { id: "toiletries", text: "個人盥洗用品與小毛巾", checked: false, custom: false },
+        { id: "water-snacks", text: "水壺與孩子的小點心", checked: false, custom: false },
+        { id: "wipes", text: "濕紙巾與衛生紙", checked: false, custom: false },
+        { id: "medicine", text: "備用口罩與簡易常備藥", checked: false, custom: false },
+        { id: "charger", text: "手機充電器與行動電源", checked: false, custom: false },
+        { id: "umbrella", text: "輕便折疊傘或雨具", checked: false, custom: false },
+        { id: "toy", text: "小朋友喜歡的小玩具或繪本", checked: false, custom: false }
+      ];
+
+      const checklistEl = document.getElementById("checklist");
+      const progressLabelEl = document.getElementById("progressLabel");
+      const progressCountEl = document.getElementById("progressCount");
+      const progressFillEl = document.getElementById("progressFill");
+      const addFormEl = document.getElementById("addForm");
+      const newItemInputEl = document.getElementById("newItemInput");
+      const resetBtnEl = document.getElementById("resetBtn");
+      const saveNoteEl = document.getElementById("saveNote");
+
+      let storageAvailable = true;
+      let items = loadItems();
+
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_ITEMS.map((item) => Object.assign({}, item));
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            return DEFAULT_ITEMS.map((item) => Object.assign({}, item));
+          }
+          return parsed.filter(
+            (item) =>
+              item &&
+              typeof item.id === "string" &&
+              typeof item.text === "string" &&
+              typeof item.checked === "boolean"
+          );
+        } catch (err) {
+          storageAvailable = false;
+          saveNoteEl.textContent = "目前瀏覽器無法儲存紀錄，請留意重新整理會重置";
+          return DEFAULT_ITEMS.map((item) => Object.assign({}, item));
+        }
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          if (storageAvailable) {
+            saveNoteEl.textContent = "已自動儲存，關掉再打開還記得";
+          }
+        } catch (err) {
+          storageAvailable = false;
+          saveNoteEl.textContent = "目前瀏覽器無法儲存紀錄，請留意重新整理會重置";
+        }
+      }
+
+      function updateProgress() {
+        const total = items.length;
+        const done = items.filter((item) => item.checked).length;
+        const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        progressCountEl.textContent = done + " / " + total + " 項";
+        progressFillEl.style.width = percent + "%";
+
+        if (total === 0) {
+          progressLabelEl.textContent = "還沒有項目";
+        } else if (done === 0) {
+          progressLabelEl.textContent = "開始整理行李吧";
+        } else if (done === total) {
+          progressLabelEl.textContent = "全部準備完成，準備出發！";
+        } else {
+          progressLabelEl.textContent = "已完成 " + percent + "%";
+        }
+      }
+
+      function createCheckIcon() {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        polyline.setAttribute("points", "20 6 9 17 4 12");
+        svg.appendChild(polyline);
+        return svg;
+      }
+
+      function render() {
+        checklistEl.innerHTML = "";
+
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "check-item" + (item.checked ? " is-checked" : "");
+
+          const label = document.createElement("label");
+          label.className = "check-label";
+
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.className = "check-input";
+          input.checked = item.checked;
+          input.addEventListener("change", () => {
+            item.checked = input.checked;
+            li.classList.toggle("is-checked", item.checked);
+            saveItems();
+            updateProgress();
+          });
+
+          const box = document.createElement("span");
+          box.className = "check-box";
+          box.appendChild(createCheckIcon());
+
+          const text = document.createElement("span");
+          text.className = "item-text";
+          text.textContent = item.text;
+
+          label.appendChild(input);
+          label.appendChild(box);
+          label.appendChild(text);
+          li.appendChild(label);
+
+          if (item.custom) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "delete-btn";
+            delBtn.setAttribute("aria-label", "刪除 " + item.text);
+            delBtn.textContent = "×";
+            delBtn.addEventListener("click", () => {
+              items = items.filter((entry) => entry.id !== item.id);
+              saveItems();
+              render();
+            });
+            li.appendChild(delBtn);
+          }
+
+          checklistEl.appendChild(li);
+        });
+
+        updateProgress();
+      }
+
+      addFormEl.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = newItemInputEl.value.trim();
+        if (!text) return;
+
+        items.push({
+          id: "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          text: text,
+          checked: false,
+          custom: true
+        });
+        newItemInputEl.value = "";
+        saveItems();
+        render();
+      });
+
+      resetBtnEl.addEventListener("click", () => {
+        const hasChecked = items.some((item) => item.checked);
+        if (!hasChecked) return;
+        if (window.confirm("確定要清除全部的打勾狀態嗎？")) {
+          items.forEach((item) => {
+            item.checked = false;
+          });
+          saveItems();
+          render();
+        }
+      });
+
+      // Highlight active quick-nav pill while scrolling
+      const navLinks = {
+        day1: document.querySelector('.nav-link[href="#day1"]'),
+        day2: document.querySelector('.nav-link[href="#day2"]'),
+        packing: document.querySelector('.nav-link[href="#packing"]')
+      };
+
+      const activeClasses = {
+        day1: "is-active-day1",
+        day2: "is-active-day2",
+        packing: "is-active-pack"
+      };
+
+      function setActiveNav(id) {
+        Object.keys(navLinks).forEach((key) => {
+          navLinks[key].classList.toggle(activeClasses[key], key === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveNav(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+        );
+        ["day1", "day2", "packing"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      setActiveNav("day1");
+      render();
+    })();
+  </script>
+</body>
+</html>
